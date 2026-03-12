@@ -1,6 +1,7 @@
 package com.misael.userapi.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 import java.util.UUID;
@@ -12,7 +13,7 @@ public class User {
     private String name;
     private String phone;
 
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private String taxId;
     private String createdAt;

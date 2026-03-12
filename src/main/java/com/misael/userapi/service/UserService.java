@@ -1,0 +1,136 @@
+package com.misael.userapi.service;
+
+import com.misael.userapi.model.User;
+import com.misael.userapi.repository.UserRepository;
+
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public class UserService {
+    private final UserRepository userRepository;
+
+    public UserService() {
+        this.userRepository = new UserRepository();
+    }
+
+    public List<User> getAllUsers(String sortedBy, String filter) {
+
+        List<User> users = new ArrayList<>(userRepository.getAllUsers());
+
+        if (filter != null && !filter.isBlank()) {
+
+            String normalizedFilter = filter.replace("+", " ").trim();
+
+            String[] parts = normalizedFilter.split("\\s+", 3);
+
+            if (parts.length == 3) {
+
+                String field = parts[0];
+                String operator = parts[1];
+                String value = parts[2];
+
+                Map<String, Function<User, String>> fieldExtractors = Map.of(
+                        "email", User::getEmail,
+                        "name", User::getName,
+                        "phone", User::getPhone,
+                        "tax_id", User::getTaxId,
+                        "created_at", User::getCreatedAt,
+                        "id", u -> u.getId() != null ? u.getId().toString() : ""
+                );
+
+                Function<User, String> extractor = fieldExtractors.get(field);
+
+                if (extractor != null) {
+
+                    users = users.stream()
+                            .filter(user -> {
+
+                                String fieldValue = Optional.ofNullable(extractor.apply(user)).orElse("");
+
+                                return switch (operator) {
+                                    case "co" -> fieldValue.contains(value);
+                                    case "eq" -> fieldValue.equals(value);
+                                    case "sw" -> fieldValue.startsWith(value);
+                                    case "ew" -> fieldValue.endsWith(value);
+                                    default -> false;
+                                };
+
+                            })
+                            .collect(Collectors.toCollection(ArrayList::new));
+                }
+            }
+        }
+
+        if (sortedBy != null && !sortedBy.isBlank()) {
+
+            Map<String, Comparator<User>> cases = Map.of(
+                    "email", Comparator.comparing(User::getEmail, Comparator.nullsLast(String::compareTo)),
+                    "name", Comparator.comparing(User::getName, Comparator.nullsLast(String::compareTo)),
+                    "phone", Comparator.comparing(User::getPhone, Comparator.nullsLast(String::compareTo)),
+                    "tax_id", Comparator.comparing(User::getTaxId, Comparator.nullsLast(String::compareTo)),
+                    "created_at", Comparator.comparing(User::getCreatedAt, Comparator.nullsLast(String::compareTo)),
+                    "id", Comparator.comparing(
+                            u -> u.getId() != null ? u.getId().toString() : "",
+                            Comparator.nullsLast(String::compareTo)
+                    )
+            );
+
+            Comparator<User> comparator = cases.get(sortedBy);
+
+            if (comparator != null) {
+                users.sort(comparator);
+            }
+        }
+
+        return users;
+    }
+
+    public User getUserById(UUID id){
+        return userRepository.findById(id);
+    }
+
+    public void createUser(User user){
+        user.setId(UUID.randomUUID());
+        userRepository.save(user);
+    }
+
+    public void deleteUser(UUID id){
+        userRepository.delete(id);
+    }
+
+    public User updateUser(UUID id, User updatedUser) {
+
+        User existingUser = userRepository.findById(id);
+
+        if (existingUser == null) {
+            return null;
+        }
+
+        if (updatedUser.getEmail() != null) {
+            existingUser.setEmail(updatedUser.getEmail());
+        }
+
+        if (updatedUser.getName() != null) {
+            existingUser.setName(updatedUser.getName());
+        }
+
+        if (updatedUser.getPhone() != null) {
+            existingUser.setPhone(updatedUser.getPhone());
+        }
+
+        if (updatedUser.getPassword() != null) {
+            existingUser.setPassword(updatedUser.getPassword());
+        }
+
+        if (updatedUser.getTaxId() != null) {
+            existingUser.setTaxId(updatedUser.getTaxId());
+        }
+
+        if (updatedUser.getAddresses() != null) {
+            existingUser.setAddresses(updatedUser.getAddresses());
+        }
+
+        return existingUser;
+    }
+}

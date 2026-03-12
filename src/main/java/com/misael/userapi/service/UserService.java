@@ -105,6 +105,14 @@ public class UserService {
         return user;
     }
 
+    private void ensureUniqueTaxId(String taxId) {
+        boolean exists = userRepository.getAllUsers().stream().anyMatch(u -> u.getTaxId().equals(taxId));
+
+        if(exists){
+            throw new IllegalArgumentException("tax_id must be unique");
+        }
+    }
+
     private void validatePhone(String phone) {
         String digits = phone.replaceAll("\\D", "");
         if(digits.length() < 10 || digits.length() > 13){

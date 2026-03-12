@@ -3,6 +3,9 @@ package com.misael.userapi.service;
 import com.misael.userapi.model.User;
 import com.misael.userapi.repository.UserRepository;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -100,6 +103,13 @@ public class UserService {
         userRepository.save(user);
 
         return user;
+    }
+
+    private String generateTimestamp() {
+        ZoneId zone = ZoneId.of("Indian/Antananarivo");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+
+        return LocalDateTime.now(zone).format(formatter);
     }
 
     public void deleteUser(UUID id){

@@ -117,7 +117,7 @@ public class UserService {
     private void validatePhone(String phone) {
         String digits = phone.replaceAll("\\D", "");
         if(digits.length() < 10 || digits.length() > 13){
-            throw new IllegalArgumentException("Invalid phone number"):
+            throw new IllegalArgumentException("Invalid phone number");
         }
     }
 

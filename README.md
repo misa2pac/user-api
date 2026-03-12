@@ -5,7 +5,7 @@ RSET API desarollada con Spring Boot para la gestion de usuarios.
 El proyecto implemnto opreicones CRUD, diltrado dinamico, validaciones y autentificaicon
 
 # Tecnologias
-- Java 21
+- Java 17
 - Spring Boot
 - Maven
 - AES Encryption

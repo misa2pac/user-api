@@ -2,6 +2,7 @@ package com.misael.userapi.service;
 
 import com.misael.userapi.model.User;
 import com.misael.userapi.repository.UserRepository;
+import com.misael.userapi.util.AesUtil;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;

@@ -173,4 +173,23 @@ public class UserService {
 
         return existingUser;
     }
+
+    public User login(String taxId, String password){
+        Optional<User> userOpt = userRepository.getAllUsers().stream().filter(u -> taxId.equals(u.getTaxId())).findFirst();
+
+        if(userOpt.isEmpty()){
+            throw new IllegalArgumentException("Invalid credentials");
+        }
+
+        User user = userOpt.get();
+
+        String encryptedPassword = AesUtil.encrypt(password);
+
+        if(!encryptedPassword.equals(user.getPassword())){
+            throw new IllegalArgumentException("Invalid credentials");
+        }
+
+        return user;
+
+    }
 }

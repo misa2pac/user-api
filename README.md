@@ -54,6 +54,9 @@ Example body:
   "taxId": "ABCD990101AAA"
 }
 ```
+# Ejecutar
+
+- Windows: .\mvnw spring-boot:run o boton de RUN
 ---
 # Notas
 

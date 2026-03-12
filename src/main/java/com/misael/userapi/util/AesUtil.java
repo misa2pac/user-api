@@ -10,7 +10,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
 public class AesUtil {
-    private static final String KEY = "misael-user-api-secret-key-2026!!";
+    private static final String KEY = "misael-user-api-secret-key-2026!";
 
     public static String encrypt(String value){
         try{

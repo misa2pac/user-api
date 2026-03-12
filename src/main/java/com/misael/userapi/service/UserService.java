@@ -92,7 +92,14 @@ public class UserService {
 
     public void createUser(User user){
         user.setId(UUID.randomUUID());
+        validateTaxId(user.getTaxId(), null);
+        validatePhone(user.getPhone());
+        ensureUniqueTaxId(user.getTaxId());
+        user.setPassword(AesUtil.encrypt(user.getPassword()));
+        user.setCreatedAt(generateTimestamp());
         userRepository.save(user);
+
+        return user;
     }
 
     public void deleteUser(UUID id){

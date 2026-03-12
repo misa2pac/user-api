@@ -107,7 +107,7 @@ public class UserService {
     }
 
     private void ensureUniqueTaxId(String taxId) {
-        boolean exists = userRepository.getAllUsers().stream().anyMatch(u -> u.getTaxId().equals(taxId));
+        boolean exists = userRepository.getAllUsers().stream().anyMatch(u -> u.getTaxId() != null && u.getTaxId().equals(taxId));
 
         if(exists){
             throw new IllegalArgumentException("tax_id must be unique");

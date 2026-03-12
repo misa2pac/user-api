@@ -21,6 +21,7 @@ public class User {
     public User() {
     }
 
+
     public User(UUID id, String email, String name, String phone, String password, String taxId, String createdAt, List<Address> addresses) {
         this.id = id;
         this.email = email;

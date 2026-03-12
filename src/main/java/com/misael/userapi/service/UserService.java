@@ -94,7 +94,7 @@ public class UserService {
         return userRepository.findById(id);
     }
 
-    public void createUser(User user){
+    public User createUser(User user){
         user.setId(UUID.randomUUID());
         validateTaxId(user.getTaxId(), null);
         validatePhone(user.getPhone());

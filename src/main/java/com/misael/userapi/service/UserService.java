@@ -105,6 +105,13 @@ public class UserService {
         return user;
     }
 
+    private void validateTaxId(String taxId, Object o) {
+        String regex = "^[A-Z]{4}[0-9]{6}[A-Z0-9]{3}$";
+        if(!taxId.matches(regex)){
+            throw new IllegalArgumentException("Invalid RFC foremat");
+        }
+    }
+
     private String generateTimestamp() {
         ZoneId zone = ZoneId.of("Indian/Antananarivo");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");

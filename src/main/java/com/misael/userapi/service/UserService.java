@@ -105,6 +105,13 @@ public class UserService {
         return user;
     }
 
+    private void validatePhone(String phone) {
+        String digits = phone.replaceAll("\\D", "");
+        if(digits.length() < 10 || digits.length() > 13){
+            throw new IllegalArgumentException("Invalid phone number"):
+        }
+    }
+
     private void validateTaxId(String taxId, Object o) {
         String regex = "^[A-Z]{4}[0-9]{6}[A-Z0-9]{3}$";
         if(!taxId.matches(regex)){

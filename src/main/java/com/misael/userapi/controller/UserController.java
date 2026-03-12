@@ -17,6 +17,11 @@ public class UserController {
         this.userService = new UserService();
     }
 
+    @PostMapping("/login")
+    public User login(@RequestBody LoginRequest request){
+        return userService.login(request.getTaxId(), request.getPassword());
+    }
+
     @GetMapping
     public List<User> getUsers(@RequestParam(required = false) String sortedBy, @RequestParam(required = false) String filter){
         return userService.getAllUsers(sortedBy,filter);
@@ -42,8 +47,4 @@ public class UserController {
         return userService.updateUser(id, updatedUser);
     }
 
-    @PostMapping("/login")
-    public User login(@RequestBody LoginRequest request){
-        return userService.login(request.getTaxId(), request.getPassword());
-    }
 }
